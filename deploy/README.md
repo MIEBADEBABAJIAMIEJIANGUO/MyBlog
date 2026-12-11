@@ -33,6 +33,29 @@ deploy\publish-static.cmd 116.62.103.168 -SshKey C:\Users\Administrator\.ssh\my-
 对应的 nginx 配置是 [nginx-static.conf](nginx-static.conf)（只放静态 + 显式 404，不含 `/api`、`/files` 反代）。
 等以后恢复上传/Agent 页面，再按下面第一～三节上完整栈。
 
+### 域名 twx.asia + HTTPS（已备案）
+
+域名解析：`twx.asia` 与 `www.twx.asia` 两条 A 记录指向 `116.62.103.168`（阿里云轻量控制台 → 域名 → 添加域名解析）。
+
+上线 HTTPS 分三步：
+
+```bash
+# 1) 防火墙放行 22 / 80 / 443（轻量应用服务器控制台 → 防火墙）
+
+# 2) 服务器上签发证书（acme.sh + Let's Encrypt，自动续期）
+bash /opt/myblog/deploy/setup-tls.sh you@example.com
+
+# 3) 换成带 HTTPS 的 nginx 配置
+cp /opt/myblog/deploy/nginx-domain.conf /etc/nginx/sites-available/myblog
+nginx -t && systemctl reload nginx
+```
+
+`astro.config.mjs` 里的 `site` 已改为 `https://twx.asia`，所以重新 `npm run build` 后
+canonical / og:url 都会是正式域名。本地重新发布仍用 `publish-static.cmd`。
+
+> 证书路径：`/etc/nginx/ssl/twx.asia.fullchain.pem`、`/etc/nginx/ssl/twx.asia.key`。
+> acme.sh 会装一个 cron，到期前自动续期并 reload nginx。
+
 ---
 
 ## 一、服务器初始化（只做一次）
