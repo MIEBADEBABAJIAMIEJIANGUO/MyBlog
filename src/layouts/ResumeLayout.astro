@@ -3,6 +3,7 @@
 // 不复用全站 Layout：全站顶栏与页脚是浅色的，会与简历页的深色主题冲突。
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseHead from '../components/BaseHead.astro';
+import { ICP_LICENSE, ICP_LICENSE_URL } from '../consts';
 import { getResume } from '../data/resume';
 import { defaultLang, languages } from '../i18n/ui';
 import '../styles/resume.css';
@@ -87,6 +88,10 @@ const homeHref = lang === 'en' ? '/en/' : '/';
 					<span>{resume.name} · {resume.role}</span>
 					<!-- 站点当前只保留简历页，首页即简历，故不再放「返回站点」链接 -->
 					<span>{ui.printHint}</span>
+				</div>
+				<!-- 备案信息：大陆服务器站点合规要求，需展示备案号并链接工信部 -->
+				<div class="rz-shell rz-footer-icp">
+					<a href={ICP_LICENSE_URL} target="_blank" rel="noreferrer noopener">{ICP_LICENSE}</a>
 				</div>
 			</footer>
 		</div>

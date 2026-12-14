@@ -970,6 +970,24 @@ body.rz-body a {
 	color: var(--rz-text);
 }
 
+/* 备案信息：低调展示，可点击跳转工信部 */
+.rz-footer-icp {
+	margin-top: 0.9rem;
+	font-size: 0.72rem;
+	letter-spacing: 0.02em;
+	color: var(--rz-dim);
+	opacity: 0.75;
+}
+
+.rz-footer-icp a {
+	color: var(--rz-dim);
+}
+
+.rz-footer-icp a:hover {
+	color: var(--rz-muted);
+	text-decoration: underline;
+}
+
 /* ------------------------------------------------------------------ */
 /* 项目详情抽屉（Radix Dialog）                                        */
 /* ------------------------------------------------------------------ */
