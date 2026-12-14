@@ -45,10 +45,16 @@ deploy\publish-static.cmd 116.62.103.168 -SshKey C:\Users\Administrator\.ssh\my-
 # 2) 服务器上签发证书（acme.sh + Let's Encrypt，自动续期）
 bash /opt/myblog/deploy/setup-tls.sh you@example.com
 
-# 3) 换成带 HTTPS 的 nginx 配置
-cp /opt/myblog/deploy/nginx-domain.conf /etc/nginx/sites-available/myblog
-nginx -t && systemctl reload nginx
+# 3) 换成带 HTTPS 的 nginx 配置并自检
+bash /opt/myblog/deploy/enable-https.sh
 ```
+
+> ⚠️ **两个防火墙都要放行 443**，只开一个会连不上：
+> 1. 阿里云控制台 → 轻量应用服务器 → 防火墙：TCP 443，来源 `0.0.0.0/0`
+> 2. 服务器系统内 ufw：`ufw allow 443/tcp`
+>
+> 这台机器的 ufw 默认只放了 20/21/22/80/888/8888/39000-40000，**不含 443**。
+> 排查手法：`tcpdump -nn -i any 'tcp port 443'`，若看不到外部 SYN 包，说明是云防火墙拦的。
 
 `astro.config.mjs` 里的 `site` 已改为 `https://twx.asia`，所以重新 `npm run build` 后
 canonical / og:url 都会是正式域名。本地重新发布仍用 `publish-static.cmd`。
