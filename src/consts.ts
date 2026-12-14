@@ -14,3 +14,11 @@ export const NAV_SHOW_GESTURE_IRONMAN = false;
 /** ICP 备案号（大陆服务器站点需在页脚展示并链接到工信部） */
 export const ICP_LICENSE = '苏ICP备2026097860号';
 export const ICP_LICENSE_URL = 'https://beian.miit.gov.cn/';
+
+/**
+ * 公安备案号（公网安备）。留空则不渲染。
+ * 申请地址：https://beian.mps.gov.cn （全国互联网安全管理服务平台）
+ * 拿到编号后填成形如：'苏公网安备32010502001234号'
+ */
+export const PSB_LICENSE = '';
+export const PSB_LICENSE_URL = 'https://beian.mps.gov.cn/';
